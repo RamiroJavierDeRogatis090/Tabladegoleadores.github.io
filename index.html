@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tabla de goleadores, estadísticas y Puskás de la fecha del Chimuelos FC.">
+    <meta name="description" content="Cierre de Temporada 2026, histórico de goleadores y nueva Temporada 2027 del Chimuelos FC.">
     <meta name="theme-color" content="#0d0d0d">
-    <title>Tabla de Goleadores - Chimuelos FC</title>
+    <title>Cierre 2026 & Temporada 2027 - Chimuelos FC</title>
 
     <script>
         try {
@@ -20,6 +20,108 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Estilos extra para el cierre de temporada, podio y pestañas -->
+    <style>
+        .podio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            align-items: end;
+            margin: 2rem 0 1.5rem;
+        }
+        .podio-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: transform 0.25s ease;
+        }
+        .podio-card:hover { transform: translateY(-4px); }
+        .podio-card.p1 {
+            order: 2;
+            padding-top: 2.2rem;
+            padding-bottom: 2.2rem;
+            border-color: rgba(255, 215, 0, 0.65);
+            background: linear-gradient(180deg, rgba(255, 215, 0, 0.16), rgba(255, 215, 0, 0.03));
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.12);
+        }
+        .podio-card.p2 {
+            order: 1;
+            border-color: rgba(192, 192, 192, 0.5);
+            background: linear-gradient(180deg, rgba(192, 192, 192, 0.12), rgba(255, 255, 255, 0.02));
+        }
+        .podio-card.p3 {
+            order: 3;
+            border-color: rgba(205, 127, 50, 0.5);
+            background: linear-gradient(180deg, rgba(205, 127, 50, 0.12), rgba(255, 255, 255, 0.02));
+        }
+        .podio-medalla { font-size: 2.2rem; margin-bottom: 0.4rem; }
+        .podio-nombre { font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0; }
+        .podio-goles { font-size: 1.4rem; font-weight: 700; color: #facc15; margin: 0.2rem 0; }
+        .podio-meta { font-size: 0.82rem; opacity: 0.78; margin: 0; }
+        .banner-cierre {
+            margin-top: 1.25rem;
+            padding: 0.85rem 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            color: #fde047;
+        }
+        .temporadas-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+            margin: 1.25rem 0 1.75rem;
+        }
+        .tab-temporada {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            color: inherit;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-temporada:hover {
+            border-color: rgba(168, 85, 247, 0.6);
+        }
+        .tab-temporada.activa {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(88, 28, 135, 0.35));
+            border-color: #a855f7;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+        }
+        .badge-estado {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            padding: 0.15rem 0.45rem;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+        .badge-cerrada { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+        .badge-nueva { background: rgba(250, 204, 21, 0.25); color: #fde047; }
+        .estado-tabla-aviso {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            opacity: 0.85;
+        }
+        @media (max-width: 720px) {
+            .podio-grid { grid-template-columns: 1fr; }
+            .podio-card.p1, .podio-card.p2, .podio-card.p3 { order: unset; }
+        }
+    </style>
 </head>
 
 <body>
@@ -38,8 +140,8 @@
 
         <ul class="nav-menu" id="navMenu">
             <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#qs">¿Quiénes somos?</a></li>
-            <li><a href="#tabla-goleadores">Tabla</a></li>
+            <li><a href="#podio-2026">Podio 2026</a></li>
+            <li><a href="#tabla">Tablas</a></li>
             <li><a href="#puskas">Puskás</a></li>
         </ul>
 
@@ -57,18 +159,18 @@
         <header class="hero" id="inicio">
 
             <div class="hero-texto">
-                <p class="hero-kicker">Chimuelos FC · Temporada 2026</p>
+                <p class="hero-kicker">Chimuelos FC · Cierre de Temporada 2026</p>
 
-                <h1 class="titulo">Tabla de Goleadores</h1>
+                <h1 class="titulo">¡Gracias 2026!</h1>
 
                 <p class="hero-sub">
-                    Estadísticas, récords y el mejor gol de cada fecha,
-                    todo lo que pasó dentro y fuera de la cancha.
+                    Cerramos un año increíble de goles, amistad y competencia.
+                    La tabla 2026 queda archivada oficialmente y los contadores se reinician para el 2027.
                 </p>
 
                 <div class="hero-acciones">
-                    <a class="btn btn-primario" href="#tabla-goleadores">Ver tabla</a>
-                    <a class="btn btn-ghost" href="#puskas">Puskás de la fecha</a>
+                    <a class="btn btn-primario" href="#podio-2026">🏆 Cuadro de Honor 2026</a>
+                    <a class="btn btn-ghost" href="#tabla" id="ctaNuevaTemporada">✨ Nueva Tabla 2027</a>
                 </div>
             </div>
 
@@ -78,6 +180,26 @@
             </div>
 
         </header>
+
+        <!-- PODIO DE CIERRE 2026 -->
+        <section class="tarjeta" id="podio-2026">
+            <div class="seccion-head">
+                <p class="seccion-kicker">Cuadro de Honor</p>
+                <h2 class="seccion-titulo">🏆 Podio de Goleadores — Temporada 2026</h2>
+            </div>
+
+            <div class="podio-grid" id="podioGrid">
+                <div class="podio-card p1">
+                    <div class="podio-medalla">🥇</div>
+                    <p class="podio-nombre">Cargando…</p>
+                    <p class="podio-goles">—</p>
+                </div>
+            </div>
+
+            <div class="banner-cierre">
+                🔒 TABLA 2026 CERRADA Y ARCHIVADA OFICIALMENTE · HISTÓRICO FINALIZADO
+            </div>
+        </section>
 
         <!-- NOSOTROS -->
         <section class="nosotros tarjeta" id="qs">
@@ -114,9 +236,23 @@
         <section class="tabla-seccion" id="tabla">
 
             <div class="seccion-head">
-                <p class="seccion-kicker">Las cifras</p>
-                <h2 class="seccion-titulo">📈 Goleadores</h2>
+                <p class="seccion-kicker" id="tablaKicker">Temporada en curso</p>
+                <h2 class="seccion-titulo" id="tablaTitulo">✨ Goleadores — Temporada 2027</h2>
             </div>
+
+            <!-- Selector de Temporada -->
+            <div class="temporadas-tabs" role="tablist" aria-label="Seleccionar temporada">
+                <button type="button" class="tab-temporada" id="tab2026" data-temporada="2026" role="tab" aria-selected="false">
+                    🔒 Histórico 2026 <span class="badge-estado badge-cerrada">Cerrada</span>
+                </button>
+                <button type="button" class="tab-temporada activa" id="tab2027" data-temporada="2027" role="tab" aria-selected="true">
+                    ✨ Tabla 2027 <span class="badge-estado badge-nueva">Nueva</span>
+                </button>
+            </div>
+
+            <p class="estado-tabla-aviso" id="avisoTemporada">
+                🚀 ¡Arranca la carrera por el título 2027! Todos los contadores vuelven a 0 para la Fecha 1.
+            </p>
 
             <!-- Buscador -->
             <div class="buscador" id="buscador">
@@ -163,7 +299,7 @@
         <section class="gol-fecha tarjeta" id="puskas">
 
             <div class="seccion-head">
-                <p class="seccion-kicker">Gol de la fecha</p>
+                <p class="seccion-kicker">Último gol de la temporada 2026</p>
                 <h2 class="seccion-titulo">⚽ Puskás de la fecha</h2>
             </div>
 
@@ -172,7 +308,7 @@
                 <div class="gol-datos">
                     <div class="dato">
                         <span class="dato-label">Jugador</span>
-                        <span class="dato-valor">Justin</span>
+                        <span class="dato-valor">Maco</span>
                     </div>
 
                     <div class="dato">
@@ -181,8 +317,8 @@
                     </div>
 
                     <div class="dato dato-desc">
-                        <span class="dato-label">Justin luego de que agus pinche la pelota desde el corner arremete con una volea</span>
-                        <span class="dato-valor">nada que hacer para santi</span>
+                        <span class="dato-label">Maco la empuja en la linea luego de la jugada de la vida de Gonza</span>
+                        <span class="dato-valor">nada que hacer para el arquero</span>
                     </div>
 
                     <span class="chip chip-dorado">🏆 Gol de la semana</span>
@@ -209,7 +345,7 @@
     <!-- Footer -->
     <footer>
         <p class="footer-marca">Chimuelos FC</p>
-        <p class="footer-copy">© 2026 Chimuelos FC - Todos los derechos reservados</p>
+        <p class="footer-copy">© 2026 - 2027 Chimuelos FC - Todos los derechos reservados</p>
     </footer>
 
     <!-- Librerías -->
@@ -223,8 +359,21 @@
         const contador = document.getElementById("contadorJugadores");
         const inputBuscar = document.getElementById("buscarJugador");
         const btnLimpiar = document.getElementById("limpiarBusqueda");
+        const podioGrid = document.getElementById("podioGrid");
+        const tablaKicker = document.getElementById("tablaKicker");
+        const tablaTitulo = document.getElementById("tablaTitulo");
+        const avisoTemporada = document.getElementById("avisoTemporada");
+        const tab2026 = document.getElementById("tab2026");
+        const tab2027 = document.getElementById("tab2027");
 
-        let jugadores = [];
+        // Configuración de archivos Excel por temporada
+        const ARCHIVOS = {
+            "2026": "Tabla Unificada.xlsx",
+            "2027": "Tabla 2027.xlsx"
+        };
+
+        let datosPorTemporada = { "2026": [], "2027": [] };
+        let temporadaActiva = "2027";
         let textoBusqueda = "";
         let ordenActual = { campo: "goles", dir: "desc" };
 
@@ -245,7 +394,6 @@
             const mult = dir === "asc" ? 1 : -1;
 
             return [...lista].sort((a, b) => {
-
                 let r;
 
                 if (campo === "nombre" || campo === "posicion") {
@@ -257,13 +405,35 @@
                 }
 
                 if (r === 0) r = a.nombre.localeCompare(b.nombre, "es");
-
                 return r * mult;
             });
         }
 
-        function render() {
+        function renderPodio2026() {
+            const lista2026 = [...datosPorTemporada["2026"]].sort((a, b) => b.goles - a.goles || a.partidos - b.partidos);
+            const top3 = lista2026.slice(0, 3);
 
+            if (!top3.length) {
+                podioGrid.innerHTML = `<p class="fila-vacia">No se pudo generar el podio de 2026.</p>`;
+                return;
+            }
+
+            const medallas = ["🥇", "🥈", "🥉"];
+            const titulos = ["Campeón de Goleo 2026", "Subcampeón 2026", "3er Puesto 2026"];
+
+            podioGrid.innerHTML = top3.map((j, i) => `
+                <article class="podio-card p${i + 1}">
+                    <div class="podio-medalla">${medallas[i]}</div>
+                    <p class="podio-nombre">${escapar(j.nombre)}</p>
+                    <p class="podio-goles">${j.goles} goles</p>
+                    <p class="podio-meta">${j.partidos} PJ · Promedio ${promedioDe(j)}</p>
+                    <p class="podio-meta" style="margin-top:0.35rem; font-weight:600;">${titulos[i]}</p>
+                </article>
+            `).join("");
+        }
+
+        function render() {
+            const jugadores = datosPorTemporada[temporadaActiva] || [];
             const filtro = textoBusqueda.trim().toLowerCase();
 
             const filtrados = jugadores.filter(j =>
@@ -272,24 +442,32 @@
             );
 
             const lista = ordenar(filtrados);
-
             tbody.innerHTML = "";
+
+            if (!jugadores.length && temporadaActiva === "2027") {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="fila-vacia">
+                            🚀 ¡Tabla lista para la Temporada 2027!<br>
+                            Subí el archivo <strong>Tabla 2027.xlsx</strong> cuando se juegue la Fecha 1.
+                        </td>
+                    </tr>`;
+                contador.textContent = "Temporada 2027 por comenzar (0 partidos)";
+                return;
+            }
 
             if (!lista.length) {
                 tbody.innerHTML =
-                    `<tr><td colspan="6" class="fila-vacia">😕 No encontramos jugadores para
-                    “${escapar(textoBusqueda)}”</td></tr>`;
+                    `<tr><td colspan="6" class="fila-vacia">😕 No encontramos jugadores para “${escapar(textoBusqueda)}”</td></tr>`;
             }
 
             lista.forEach((j, indice) => {
-
                 const prom = promedioDe(j);
                 const puesto = indice + 1;
                 const clasePuesto = puesto <= 3 ? ` medalla m${puesto}` : "";
                 const claseProm = parseFloat(prom) >= 1 ? " alta" : (parseFloat(prom) > 0 ? " baja" : "");
 
                 const fila = document.createElement("tr");
-
                 fila.innerHTML = `
                     <td class="celda-puesto"><span class="puesto${clasePuesto}">${puesto}</span></td>
                     <td class="celda-nombre">${escapar(j.nombre)}</td>
@@ -298,50 +476,77 @@
                     <td><span class="prom${claseProm}">${prom}</span></td>
                     <td><span class="chip">${escapar(j.posicion) || "—"}</span></td>
                 `;
-
                 tbody.appendChild(fila);
             });
 
             contador.textContent = filtro
                 ? `${lista.length} de ${jugadores.length} jugadores`
-                : `${jugadores.length} jugadores en la tabla`;
+                : `${jugadores.length} jugadores en la tabla (${temporadaActiva})`;
         }
 
-        async function cargarTabla() {
+        function cambiarTemporada(temp) {
+            temporadaActiva = temp;
+            const es2026 = temp === "2026";
 
-            try {
+            tab2026.classList.toggle("activa", es2026);
+            tab2026.setAttribute("aria-selected", es2026);
+            tab2027.classList.toggle("activa", !es2026);
+            tab2027.setAttribute("aria-selected", !es2026);
 
-                const response = await fetch("Tabla Unificada.xlsx");
-                const data = await response.arrayBuffer();
-
-                const workbook = XLSX.read(data, { type: "array" });
-                const sheet = workbook.Sheets[workbook.SheetNames[0]];
-                const filas = XLSX.utils.sheet_to_json(sheet);
-
-                jugadores = filas.map(f => ({
-
-                    nombre: String(f.Nombre ?? "").trim(),
-                    goles: Number(f.Goles) || 0,
-                    partidos: Number(f.PJ) || 0,
-                    posicion: String(f.posicion ?? f.Posicion ?? f.Posición ?? "").trim()
-
-                })).filter(j => j.nombre !== "");
-
-                render();
-
-            } catch (error) {
-
-                console.error("Error cargando Excel:", error);
-
-                tbody.innerHTML =
-                    `<tr><td colspan="6" class="fila-vacia">⚠️ No se pudo cargar la tabla.
-                    Revisá el archivo Excel.</td></tr>`;
-
-                contador.textContent = "Error al cargar los jugadores";
+            if (es2026) {
+                tablaKicker.textContent = "Archivo oficial cerrado";
+                tablaTitulo.textContent = "🔒 Histórico de Goleadores — 2026";
+                avisoTemporada.textContent = "Esta tabla corresponde al cierre final de 2026 y ya no recibe modificaciones.";
+            } else {
+                tablaKicker.textContent = "Temporada en curso";
+                tablaTitulo.textContent = "✨ Goleadores — Temporada 2027";
+                avisoTemporada.textContent = "🚀 ¡Arranca la carrera por el título 2027! Todos los contadores vuelven a 0 para la Fecha 1.";
             }
+
+            render();
         }
 
-        document.addEventListener("DOMContentLoaded", cargarTabla);
+        async function leerExcel(ruta) {
+            const response = await fetch(ruta);
+            if (!response.ok) throw new Error(`No se encontró ${ruta}`);
+            const data = await response.arrayBuffer();
+            const workbook = XLSX.read(data, { type: "array" });
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const filas = XLSX.utils.sheet_to_json(sheet);
+
+            return filas.map(f => ({
+                nombre: String(f.Nombre ?? "").trim(),
+                goles: Number(f.Goles) || 0,
+                partidos: Number(f.PJ) || 0,
+                posicion: String(f.posicion ?? f.Posicion ?? f.Posición ?? "").trim()
+            })).filter(j => j.nombre !== "");
+        }
+
+        async function inicializarTablas() {
+            // Cargar histórico 2026
+            try {
+                datosPorTemporada["2026"] = await leerExcel(ARCHIVOS["2026"]);
+                renderPodio2026();
+            } catch (error) {
+                console.error("Error cargando Histórico 2026:", error);
+                podioGrid.innerHTML = `<p class="fila-vacia">⚠️ No se pudo cargar el archivo de 2026.</p>`;
+            }
+
+            // Cargar nueva tabla 2027 (opcional hasta que subas el archivo)
+            try {
+                datosPorTemporada["2027"] = await leerExcel(ARCHIVOS["2027"]);
+            } catch {
+                datosPorTemporada["2027"] = [];
+            }
+
+            cambiarTemporada("2027");
+        }
+
+        document.addEventListener("DOMContentLoaded", inicializarTablas);
+
+        tab2026.addEventListener("click", () => cambiarTemporada("2026"));
+        tab2027.addEventListener("click", () => cambiarTemporada("2027"));
+        document.getElementById("ctaNuevaTemporada").addEventListener("click", () => cambiarTemporada("2027"));
 
         // Buscador
         inputBuscar.addEventListener("input", function () {
@@ -360,9 +565,7 @@
 
         // Orden por columnas
         document.querySelectorAll(".th-btn").forEach(btn => {
-
             btn.addEventListener("click", () => {
-
                 const campo = btn.dataset.orden;
 
                 if (ordenActual.campo === campo) {
@@ -391,20 +594,15 @@
         }
 
         document.addEventListener("click", () => {
-
             if (sonando) return;
-
             audio.play().then(() => {
                 sonando = true;
                 actualizarBotonMusica();
             }).catch(err => console.log(err));
-
         }, { once: true });
 
         btnMusica.addEventListener("click", e => {
-
             e.stopPropagation();
-
             if (audio.paused) {
                 audio.play().then(() => { sonando = true; actualizarBotonMusica(); })
                     .catch(err => console.log(err));
@@ -422,15 +620,12 @@
         const navMenu = document.getElementById("navMenu");
 
         navToggle.addEventListener("click", () => {
-
             const abierto = navMenu.classList.toggle("activo");
-
             navToggle.setAttribute("aria-expanded", abierto);
             navToggle.textContent = abierto ? "✕" : "☰";
         });
 
         navMenu.querySelectorAll("a").forEach(link => {
-
             link.addEventListener("click", () => {
                 navMenu.classList.remove("activo");
                 navToggle.setAttribute("aria-expanded", "false");
